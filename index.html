@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TKR Tournament Demo</title>
+  <style>
+    :root {
+      --bg: #080b12;
+      --panel: #111827;
+      --panel-2: #172033;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --accent-2: #38bdf8;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --border: rgba(255,255,255,0.1);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      background: radial-gradient(circle at top left, #15213a, var(--bg) 45%);
+      color: var(--text);
+    }
+
+    header {
+      padding: 22px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      background: rgba(8,11,18,0.8);
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(12px);
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .logo span { color: var(--accent); }
+
+    nav button {
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      margin-left: 18px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    nav button:hover { color: var(--text); }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 34px 24px 80px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 22px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(23,32,51,0.96), rgba(17,24,39,0.96));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+    }
+
+    .hero {
+      min-height: 330px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(135deg, rgba(34,197,94,0.18), rgba(56,189,248,0.08)), var(--panel);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: rgba(34,197,94,0.14);
+      color: #86efac;
+      border: 1px solid rgba(34,197,94,0.3);
+      width: fit-content;
+    }
+
+    h1 { font-size: 46px; margin: 18px 0 10px; line-height: 1.02; }
+    h2 { margin: 0 0 16px; font-size: 22px; }
+    h3 { margin: 0 0 10px; }
+    p { color: var(--muted); line-height: 1.6; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .stat {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .stat strong { display:block; font-size: 22px; }
+    .stat span { color: var(--muted); font-size: 12px; }
+
+    button, .button {
+      border: 0;
+      border-radius: 14px;
+      padding: 12px 16px;
+      color: #04110a;
+      background: var(--accent);
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    button:hover { transform: translateY(-1px); opacity: 0.95; }
+    button.secondary { background: rgba(255,255,255,0.08); color: var(--text); border: 1px solid var(--border); }
+    button.blue { background: var(--accent-2); color: #02121a; }
+    button.danger { background: var(--danger); color: white; }
+    button.warning { background: var(--warning); color: #160e01; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+    .actions { display:flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+
+    .section { margin-top: 24px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 16px;
+    }
+
+    th, td {
+      padding: 13px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      font-size: 14px;
+    }
+
+    th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.7px; }
+    tr:hover td { background: rgba(255,255,255,0.035); }
+
+    .rank {
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-block;
+    }
+
+    .diamond { background: rgba(56,189,248,0.16); color: #7dd3fc; }
+    .crimson { background: rgba(239,68,68,0.16); color: #fca5a5; }
+    .gold { background: rgba(245,158,11,0.16); color: #fcd34d; }
+    .silver { background: rgba(148,163,184,0.16); color: #cbd5e1; }
+    .bronze { background: rgba(180,83,9,0.18); color: #fdba74; }
+
+    .hidden { display:none !important; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    label { display:block; color: var(--muted); font-size: 13px; margin-bottom: 7px; }
+    input, select, textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px;
+      color: var(--text);
+      outline: none;
+    }
+
+    textarea { min-height: 90px; resize: vertical; }
+
+    option { color: black; }
+
+    .team-picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .timer {
+      font-size: 42px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      margin: 12px 0;
+    }
+
+    .match-card {
+      background: rgba(255,255,255,0.045);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.72);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+      padding: 20px;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 30px 90px rgba(0,0,0,0.55);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #052e16;
+      border: 1px solid rgba(34,197,94,0.4);
+      color: #bbf7d0;
+      padding: 14px 18px;
+      border-radius: 14px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.35);
+      z-index: 200;
+    }
+
+    .small { font-size: 13px; color: var(--muted); }
+
+    @media (max-width: 850px) {
+      .grid, .form-row, .team-picks, .stats { grid-template-columns: 1fr; }
+      h1 { font-size: 34px; }
+      header { padding: 18px; }
+      nav { display:none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">TKR<span>Hub</span></div>
+    <nav>
+      <button onclick="showPage('home')">Home</button>
+      <button onclick="showPage('rankings')">Rank List</button>
+      <button onclick="showPage('signup')">Submit Team</button>
+      <button onclick="showPage('rankRequest')">Rank Request</button>
+      <button onclick="showPage('portal')">Team Portal</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="page">
+      <div class="grid">
+        <div class="card hero">
+          <div>
+            <span class="pill">Live Tournament</span>
+            <h1>TKR Week Long<br/>Kill Race</h1>
+            <p>Enter anytime, run your best 4 matches in a 2-hour window, submit scores, and climb the leaderboard.</p>
+            <div class="stats">
+              <div class="stat"><strong>£250</strong><span>Prize Pool</span></div>
+              <div class="stat"><strong>4</strong><span>Maps Counted</span></div>
+              <div class="stat"><strong>2hr</strong><span>Run Window</span></div>
+            </div>
+          </div>
+          <div class="actions">
+            <button onclick="showPage('signup')">Sign Up / Submit Team</button>
+            <button class="secondary" onclick="showPage('rankings')">View Rank List</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Leaderboard Preview</h2>
+          <table>
+            <thead><tr><th>#</th><th>Team</th><th>Score</th></tr></thead>
+            <tbody id="leaderPreview"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="section card">
+        <h2>How it works</h2>
+        <p>1. Connect with Discord. 2. Get ranked by admins. 3. Pick your team from the ranked player list. 4. Pay entry. 5. Start your 2-hour run. 6. Submit match scores and update the leaderboard.</p>
+      </div>
+    </section>
+
+    <section id="rankings" class="page hidden">
+      <div class="card">
+        <h2>Player Rank List</h2>
+        <p>Fake example player list. This would be searchable/filterable and used when creating a team.</p>
+        <input id="rankSearch" placeholder="Search players..." oninput="renderRanks()" />
+        <div style="height:14px"></div>
+        <table>
+          <thead><tr><th>Player</th><th>Rank</th><th>K/D</th><th>Avg Kills</th></tr></thead>
+          <tbody id="rankTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="rankRequest" class="page hidden">
+      <div class="card">
+        <h2>Submit Rank Request</h2>
+        <p>Dummy example. In the real version, this could create a Discord ticket for admins.</p>
+        <div class="form-row">
+          <div><label>Discord Username</label><input placeholder="e.g. Player#1234" /></div>
+          <div><label>Streaming Channel</label><input placeholder="Twitch / Kick / YouTube link" /></div>
+        </div>
+        <label>Upload / paste stat proof</label>
+        <textarea placeholder="Paste stat links, tracker links, or notes for admins..."></textarea>
+        <div class="actions"><button onclick="toast('Rank request submitted. Admin ticket would be created.')">Submit Rank Request</button></div>
+      </div>
+    </section>
+
+    <section id="signup" class="page hidden">
+      <div class="card">
+        <h2>Submit Team</h2>
+        <p>Select players from the ranked list. The selected ranks would be used for tournament eligibility/balancing.</p>
+        <div class="form-row">
+          <div><label>Team Name</label><input id="teamName" placeholder="e.g. The Gulag Boys" /></div>
+          <div><label>Tournament</label><select><option>TKR Week Long Kill Race</option><option>2v2 Rebirth Challenge</option></select></div>
+        </div>
+        <div class="team-picks">
+          <div><label>Player 1</label><select id="p1"></select></div>
+          <div><label>Player 2</label><select id="p2"></select></div>
+          <div><label>Player 3</label><select id="p3"></select></div>
+        </div>
+        <div class="section card" style="padding:16px; background:rgba(255,255,255,0.035);">
+          <h3>Entry Fee</h3>
+          <p class="small">Fake payment example. Pressing pay will pretend payment completed and open your Team Portal.</p>
+          <button class="blue" onclick="fakePay()">Pay Now - £10 Entry</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="portal" class="page hidden">
+      <div class="grid">
+        <div class="card">
+          <h2>Team Portal</h2>
+          <p id="portalTeam" class="small">No paid team yet. Use Submit Team to create one.</p>
+          <div class="form-row">
+            <div><label>Start Time</label><input id="startTime" type="datetime-local" /></div>
+            <div><label>Calculated End Time</label><input id="endTime" disabled /></div>
+          </div>
+          <div class="actions">
+            <button onclick="startRun()">Start 2 Hour Run</button>
+            <button class="warning" onclick="openPauseModal()" id="pauseBtn" disabled>Pause Timer</button>
+            <button class="secondary" onclick="unpauseTimer()" id="unpauseBtn" disabled>Unpause</button>
+          </div>
+          <div class="timer" id="timerDisplay">02:00:00</div>
+          <p class="small" id="pauseStatus">Timer not started.</p>
+        </div>
+
+        <div class="card">
+          <h2>Current Team</h2>
+          <div id="currentTeamBox" class="small">No team selected.</div>
+        </div>
+      </div>
+
+      <div class="section card">
+        <h2>Submit Matches</h2>
+        <p>Enter placement and kills per player. Score total is dummy logic: team kills x 2 + placement points.</p>
+        <div id="matches"></div>
+        <div class="actions">
+          <button onclick="submitMatches()">Submit Match Scores</button>
+          <button class="secondary" onclick="addExampleScores()">Fill Example Scores</button>
+        </div>
+      </div>
+
+      <div class="section card">
+        <h2>Live Leaderboard</h2>
+        <table>
+          <thead><tr><th>#</th><th>Team</th><th>Players</th><th>Total Score</th><th>Status</th></tr></thead>
+          <tbody id="leaderboard"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="pauseModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <h2>Pause Timer</h2>
+      <p>Enter the reason for pausing. In a real system, this would be logged for admins.</p>
+      <label>Pause Reason</label>
+      <textarea id="pauseReason" placeholder="e.g. Server crash, dev error, disconnected from lobby..."></textarea>
+      <div class="actions">
+        <button class="warning" onclick="pauseTimer()">Confirm Pause</button>
+        <button class="secondary" onclick="closePauseModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const players = [
+      { name: 'RogueJay', rank: 'Diamond', kd: 3.1, avg: 11 },
+      { name: 'MillyFPS', rank: 'Crimson', kd: 2.8, avg: 10 },
+      { name: 'TacticalTom', rank: 'Gold', kd: 1.9, avg: 7 },
+      { name: 'NovaAsh', rank: 'Diamond', kd: 3.4, avg: 12 },
+      { name: 'Bezzy', rank: 'Silver', kd: 1.3, avg: 5 },
+      { name: 'ClutchKai', rank: 'Crimson', kd: 2.5, avg: 9 },
+      { name: 'Westy', rank: 'Gold', kd: 1.7, avg: 6 },
+      { name: 'Mazza', rank: 'Bronze', kd: 0.9, avg: 3 }
+    ];
+
+    let leaderboard = [
+      { team: 'No Mercy', players: 'RogueJay / NovaAsh / MillyFPS', score: 168, status: 'Verified' },
+      { team: 'Stacked', players: 'ClutchKai / TacticalTom / Westy', score: 142, status: 'Submitted' },
+      { team: 'Bot Bashers', players: 'Mazza / Bezzy / Westy', score: 91, status: 'Submitted' }
+    ];
+
+    let currentTeam = null;
+    let timerInterval = null;
+    let endTimestamp = null;
+    let paused = false;
+    let pauseStartedAt = null;
+
+    function showPage(id) {
+      document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+      if (id === 'rankings') renderRanks();
+      if (id === 'portal') renderLeaderboard();
+    }
+
+    function rankClass(rank) {
+      return rank.toLowerCase();
+    }
+
+    function renderRanks() {
+      const q = (document.getElementById('rankSearch')?.value || '').toLowerCase();
+      const body = document.getElementById('rankTable');
+      body.innerHTML = '';
+      players.filter(p => p.name.toLowerCase().includes(q) || p.rank.toLowerCase().includes(q)).forEach(p => {
+        body.innerHTML += `<tr><td>${p.name}</td><td><span class="rank ${rankClass(p.rank)}">${p.rank}</span></td><td>${p.kd}</td><td>${p.avg}</td></tr>`;
+      });
+    }
+
+    function populatePlayerSelects() {
+      ['p1','p2','p3'].forEach(id => {
+        const el = document.getElementById(id);
+        el.innerHTML = players.map(p => `<option value="${p.name}">${p.name} - ${p.rank}</option>`).join('');
+      });
+    }
+
+    function fakePay() {
+      const name = document.getElementById('teamName').value || 'Demo Team';
+      const selected = ['p1','p2','p3'].map(id => document.getElementById(id).value);
+      currentTeam = { name, players: selected };
+      document.getElementById('portalTeam').textContent = `${name} is entered and paid.`;
+      document.getElementById('currentTeamBox').innerHTML = selected.map(n => {
+        const p = players.find(x => x.name === n);
+        return `<p><strong>${p.name}</strong> <span class="rank ${rankClass(p.rank)}">${p.rank}</span></p>`;
+      }).join('');
+      toast('Payment successful. Team portal unlocked.');
+      showPage('portal');
+    }
+
+    function setDefaultStartTime() {
+      const now = new Date();
+      now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+      document.getElementById('startTime').value = now.toISOString().slice(0,16);
+    }
+
+    function startRun() {
+      const val = document.getElementById('startTime').value;
+      if (!val) return toast('Please select a start time first.');
+      const start = new Date(val);
+      endTimestamp = start.getTime() + (2 * 60 * 60 * 1000);
+      document.getElementById('endTime').value = new Date(endTimestamp).toLocaleString();
+      paused = false;
+      document.getElementById('pauseBtn').disabled = false;
+      document.getElementById('unpauseBtn').disabled = true;
+      document.getElementById('pauseStatus').textContent = 'Run active. Submit your best 4 maps before the timer ends.';
+      clearInterval(timerInterval);
+      timerInterval = setInterval(updateTimer, 1000);
+      updateTimer();
+    }
+
+    function updateTimer() {
+      if (!endTimestamp || paused) return;
+      const remaining = Math.max(0, endTimestamp - Date.now());
+      const h = Math.floor(remaining / 3600000);
+      const m = Math.floor((remaining % 3600000) / 60000);
+      const s = Math.floor((remaining % 60000) / 1000);
+      document.getElementById('timerDisplay').textContent = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+      if (remaining <= 0) {
+        clearInterval(timerInterval);
+        document.getElementById('pauseStatus').textContent = 'Run ended. Submit scores for review.';
+      }
+    }
+
+    function openPauseModal() {
+      if (!endTimestamp) return toast('Start a run first.');
+      document.getElementById('pauseModal').classList.remove('hidden');
+    }
+
+    function closePauseModal() {
+      document.getElementById('pauseModal').classList.add('hidden');
+    }
+
+    function pauseTimer() {
+      const reason = document.getElementById('pauseReason').value.trim();
+      if (!reason) return toast('Please enter a pause reason.');
+      paused = true;
+      pauseStartedAt = Date.now();
+      document.getElementById('pauseBtn').disabled = true;
+      document.getElementById('unpauseBtn').disabled = false;
+      document.getElementById('pauseStatus').textContent = `Timer paused. Reason logged: ${reason}`;
+      closePauseModal();
+      toast('Timer paused and reason logged.');
+    }
+
+    function unpauseTimer() {
+      if (!paused) return;
+      const pausedFor = Date.now() - pauseStartedAt;
+      endTimestamp += pausedFor;
+      document.getElementById('endTime').value = new Date(endTimestamp).toLocaleString();
+      paused = false;
+      document.getElementById('pauseBtn').disabled = false;
+      document.getElementById('unpauseBtn').disabled = true;
+      document.getElementById('pauseStatus').textContent = 'Timer unpaused. End time adjusted.';
+      toast('Timer resumed. End time adjusted.');
+      updateTimer();
+    }
+
+    function renderMatches() {
+      const wrap = document.getElementById('matches');
+      wrap.innerHTML = '';
+      for (let i = 1; i <= 4; i++) {
+        wrap.innerHTML += `
+          <div class="match-card">
+            <h3>Map ${i}</h3>
+            <div class="form-row">
+              <div><label>Placement</label><input type="number" id="place${i}" placeholder="e.g. 1" /></div>
+              <div><label>Player 1 Kills</label><input type="number" id="k1_${i}" placeholder="0" /></div>
+            </div>
+            <div class="form-row">
+              <div><label>Player 2 Kills</label><input type="number" id="k2_${i}" placeholder="0" /></div>
+              <div><label>Player 3 Kills</label><input type="number" id="k3_${i}" placeholder="0" /></div>
+            </div>
+          </div>`;
+      }
+    }
+
+    function placementPoints(place) {
+      if (place === 1) return 25;
+      if (place <= 5) return 15;
+      if (place <= 10) return 8;
+      return 0;
+    }
+
+    function submitMatches() {
+      if (!currentTeam) return toast('Create and pay for a team first.');
+      let total = 0;
+      for (let i = 1; i <= 4; i++) {
+        const place = Number(document.getElementById(`place${i}`).value || 99);
+        const kills = Number(document.getElementById(`k1_${i}`).value || 0) + Number(document.getElementById(`k2_${i}`).value || 0) + Number(document.getElementById(`k3_${i}`).value || 0);
+        total += (kills * 2) + placementPoints(place);
+      }
+      leaderboard.push({ team: currentTeam.name, players: currentTeam.players.join(' / '), score: total, status: 'Awaiting Verify' });
+      renderLeaderboard();
+      renderLeaderPreview();
+      toast(`Scores submitted. ${currentTeam.name} scored ${total}.`);
+    }
+
+    function addExampleScores() {
+      const examples = [
+        [1, 18, 12, 9],
+        [3, 14, 8, 6],
+        [6, 10, 7, 5],
+        [2, 16, 11, 4]
+      ];
+      examples.forEach((row, idx) => {
+        const i = idx + 1;
+        document.getElementById(`place${i}`).value = row[0];
+        document.getElementById(`k1_${i}`).value = row[1];
+        document.getElementById(`k2_${i}`).value = row[2];
+        document.getElementById(`k3_${i}`).value = row[3];
+      });
+    }
+
+    function renderLeaderboard() {
+      const body = document.getElementById('leaderboard');
+      body.innerHTML = '';
+      [...leaderboard].sort((a,b) => b.score - a.score).forEach((t, i) => {
+        body.innerHTML += `<tr><td>${i+1}</td><td><strong>${t.team}</strong></td><td>${t.players}</td><td>${t.score}</td><td>${t.status}</td></tr>`;
+      });
+    }
+
+    function renderLeaderPreview() {
+      const body = document.getElementById('leaderPreview');
+      body.innerHTML = '';
+      [...leaderboard].sort((a,b) => b.score - a.score).slice(0,5).forEach((t, i) => {
+        body.innerHTML += `<tr><td>${i+1}</td><td>${t.team}</td><td>${t.score}</td></tr>`;
+      });
+    }
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    populatePlayerSelects();
+    renderRanks();
+    renderMatches();
+    renderLeaderboard();
+    renderLeaderPreview();
+    setDefaultStartTime();
+  </script>
+</body>
+</html>
