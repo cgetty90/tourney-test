@@ -1,29 +1,51 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TKR Hub Platform Template</title>
-  <style>
-    :root{--bg:#070a12;--panel:#111827;--text:#f8fafc;--muted:#94a3b8;--accent:#22c55e;--blue:#38bdf8;--red:#ef4444;--yellow:#f59e0b;--purple:#a855f7;--border:rgba(255,255,255,.1)}
-    *{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:radial-gradient(circle at top left,#172554,var(--bg) 45%);color:var(--text)}
-    header{position:sticky;top:0;z-index:50;background:rgba(7,10,18,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:16px 28px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.logo{font-weight:950;font-size:22px}.logo span{color:var(--accent)}
-    nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}nav button,.menuBtn{background:transparent;border:1px solid transparent;color:var(--muted);border-radius:999px;padding:9px 10px;cursor:pointer}nav button:hover,nav button.active{color:var(--text);background:rgba(255,255,255,.06);border-color:var(--border)}.menuBtn{display:none;background:rgba(255,255,255,.08);color:var(--text);border-color:var(--border)}
-    main{max-width:1240px;margin:0 auto;padding:28px 18px 80px}.hidden{display:none!important}.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(320px,.7fr);gap:22px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-    .card{background:linear-gradient(180deg,rgba(23,32,51,.96),rgba(17,24,39,.96));border:1px solid var(--border);border-radius:24px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.32);overflow:hidden}.hero{min-height:350px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(135deg,rgba(34,197,94,.18),rgba(56,189,248,.09)),var(--panel)}.eventHigh{background:linear-gradient(135deg,rgba(239,68,68,.2),rgba(168,85,247,.1)),var(--panel)}.eventLow{background:linear-gradient(135deg,rgba(34,197,94,.18),rgba(56,189,248,.08)),var(--panel)}
-    .pill{display:inline-flex;padding:7px 11px;border-radius:999px;font-size:12px;font-weight:900;background:rgba(34,197,94,.14);color:#86efac;border:1px solid rgba(34,197,94,.3)}.pill.red{background:rgba(239,68,68,.14);color:#fca5a5;border-color:rgba(239,68,68,.35)}.pill.blue{background:rgba(56,189,248,.14);color:#7dd3fc;border-color:rgba(56,189,248,.35)}
-    h1{font-size:clamp(34px,5vw,54px);line-height:1.02;margin:18px 0 10px}h2{margin:0 0 16px;font-size:clamp(20px,3vw,25px)}h3{margin:0 0 10px}p{color:var(--muted);line-height:1.6;margin-top:0}.small{color:var(--muted);font-size:13px}
-    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}.stat{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:18px;padding:14px}.stat strong{display:block;font-size:24px}.stat span{color:var(--muted);font-size:13px}
-    button{border:0;border-radius:15px;padding:13px 16px;min-height:46px;background:var(--accent);color:#04110a;font-weight:900;cursor:pointer}button.secondary{background:rgba(255,255,255,.08);color:var(--text);border:1px solid var(--border)}button.blue{background:var(--blue);color:#02121a}button.warning{background:var(--yellow);color:#160e01}button:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}.section{margin-top:24px}
-    label{display:block;color:var(--muted);font-size:13px;margin-bottom:7px}input,select,textarea{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:14px;padding:13px 12px;color:var(--text);min-height:46px;font-size:16px}textarea{min-height:110px;resize:vertical}option{color:black}.formrow{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:14px}.teamPicks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-    .tableWrap{overflow-x:auto;border-radius:16px;border:1px solid var(--border)}table{width:100%;border-collapse:collapse;min-width:650px}th,td{padding:13px 12px;border-bottom:1px solid var(--border);text-align:left;font-size:14px}th{color:var(--muted);font-size:12px;text-transform:uppercase}.mobileList{display:none}.mini{background:rgba(255,255,255,.045);border:1px solid var(--border);border-radius:18px;padding:14px;margin-bottom:10px}.miniTop{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:8px}.meta{color:var(--muted);font-size:13px;line-height:1.5}
-    .rank{padding:5px 9px;border-radius:999px;font-size:12px;font-weight:950;background:rgba(56,189,248,.16);color:#7dd3fc;white-space:nowrap}.rank.high{background:rgba(239,68,68,.16);color:#fca5a5}.rank.mid{background:rgba(245,158,11,.16);color:#fcd34d}.rank.low{background:rgba(34,197,94,.14);color:#86efac}.rule{background:rgba(255,255,255,.045);border:1px solid var(--border);border-radius:16px;padding:14px;color:var(--muted);margin-bottom:10px}.rule strong{color:var(--text)}
-    .timer{font-size:clamp(38px,8vw,56px);font-weight:950;margin:12px 0;line-height:1}.matchGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.match{background:rgba(255,255,255,.045);border:1px solid var(--border);border-radius:18px;padding:16px;margin-bottom:12px}.modalBack{position:fixed;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px}.modal{width:100%;max-width:560px;background:var(--panel);border:1px solid var(--border);border-radius:22px;padding:24px}.toast{position:fixed;bottom:18px;right:18px;background:#052e16;border:1px solid rgba(34,197,94,.4);color:#bbf7d0;padding:14px 18px;border-radius:14px;z-index:200;max-width:440px}
-    @media(max-width:980px){header{padding:14px 16px}.menuBtn{display:block;margin-left:auto}nav{display:none;width:100%;grid-template-columns:repeat(2,1fr);gap:8px}nav.open{display:grid}nav button{background:rgba(255,255,255,.06);border-color:var(--border);color:var(--text);border-radius:13px}.grid,.grid2,.grid3,.formrow,.teamPicks,.stats,.matchGrid{grid-template-columns:1fr}.hero{min-height:auto}.card{padding:18px;border-radius:20px}.actions{display:grid}.actions button{width:100%}.toast{left:14px;right:14px;max-width:none}}@media(max-width:680px){.desktopTable{display:none}.mobileList{display:block}.timer{text-align:center}}
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TKR Hub Demo</title>
+<style>
+:root{--bg:#070a12;--panel:#111827;--text:#f8fafc;--muted:#94a3b8;--green:#22c55e;--blue:#38bdf8;--red:#ef4444;--yellow:#f59e0b;--purple:#a855f7;--border:rgba(255,255,255,.1)}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:radial-gradient(circle at top left,#172554,var(--bg) 45%);color:var(--text)}
+header{position:sticky;top:0;z-index:10;background:rgba(7,10,18,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:900}.logo span{color:var(--green)}nav{display:flex;gap:6px;flex-wrap:wrap}nav button,.menuBtn{background:rgba(255,255,255,.05);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:9px 11px;cursor:pointer}.menuBtn{display:none}
+main{max-width:1220px;margin:auto;padding:26px 16px 80px}.hidden{display:none!important}.grid{display:grid;grid-template-columns:1.3fr .7fr;gap:20px}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:linear-gradient(180deg,rgba(23,32,51,.96),rgba(17,24,39,.96));border:1px solid var(--border);border-radius:22px;padding:22px;box-shadow:0 22px 55px rgba(0,0,0,.3);overflow:hidden}.hero{min-height:330px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(135deg,rgba(34,197,94,.18),rgba(56,189,248,.09)),var(--panel)}.eventHigh{background:linear-gradient(135deg,rgba(239,68,68,.2),rgba(168,85,247,.1)),var(--panel)}.eventLow{background:linear-gradient(135deg,rgba(34,197,94,.18),rgba(56,189,248,.08)),var(--panel)}
+h1{font-size:clamp(34px,5vw,54px);line-height:1;margin:18px 0 12px}h2{margin:0 0 14px}p{color:var(--muted);line-height:1.6}.pill{display:inline-flex;padding:7px 11px;border-radius:999px;font-size:12px;font-weight:900;background:rgba(34,197,94,.14);color:#86efac;border:1px solid rgba(34,197,94,.3)}.pill.red{background:rgba(239,68,68,.14);color:#fca5a5}.pill.blue{background:rgba(56,189,248,.14);color:#7dd3fc}.pill.purple{background:rgba(168,85,247,.14);color:#d8b4fe}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.stat{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:16px;padding:14px}.stat strong{display:block;font-size:24px}.stat span,.small{color:var(--muted);font-size:13px}
+button{border:0;border-radius:14px;padding:12px 15px;min-height:44px;background:var(--green);color:#04110a;font-weight:900;cursor:pointer}button.secondary{background:rgba(255,255,255,.08);color:var(--text);border:1px solid var(--border)}button.blue{background:var(--blue)}button.warning{background:var(--yellow)}button.purple{background:var(--purple);color:white}button:disabled{opacity:.45}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.section{margin-top:22px}
+label{display:block;color:var(--muted);font-size:13px;margin-bottom:7px}input,select,textarea{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:13px;padding:12px;color:var(--text);min-height:44px;font-size:16px}textarea{min-height:105px}option{color:black}.formrow{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:12px}.teamPicks,.matchGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tableWrap{overflow-x:auto;border:1px solid var(--border);border-radius:14px}table{width:100%;border-collapse:collapse;min-width:620px}th,td{padding:12px;border-bottom:1px solid var(--border);text-align:left;font-size:14px}th{color:var(--muted);font-size:12px;text-transform:uppercase}.mobileList{display:none}
+.rank{padding:5px 9px;border-radius:999px;font-size:12px;font-weight:900;background:rgba(56,189,248,.16);color:#7dd3fc}.rank.high{background:rgba(239,68,68,.16);color:#fca5a5}.rank.mid{background:rgba(245,158,11,.16);color:#fcd34d}.rank.low{background:rgba(34,197,94,.14);color:#86efac}
+.mini,.rule{background:rgba(255,255,255,.045);border:1px solid var(--border);border-radius:16px;padding:13px;margin-bottom:10px}.miniTop{display:flex;justify-content:space-between;gap:10px}.meta{color:var(--muted);font-size:13px;line-height:1.5}.timer{font-size:clamp(38px,8vw,56px);font-weight:900;margin:14px 0}.match{background:rgba(255,255,255,.045);border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:12px}
+.slot-machine{background:linear-gradient(180deg,rgba(245,158,11,.16),rgba(236,72,153,.08));border:1px solid var(--border);border-radius:26px;padding:18px;box-shadow:inset 0 0 35px rgba(0,0,0,.32)}
+.slot-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.slot-window{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:14px;overflow:hidden}
+.slot-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.slot-cell{height:92px;display:flex;align-items:center;justify-content:center;font-size:clamp(34px,6vw,62px);background:radial-gradient(circle at top,rgba(255,255,255,.16),rgba(255,255,255,.045));border:1px solid var(--border);border-radius:18px;box-shadow:inset 0 0 24px rgba(0,0,0,.35);position:relative;overflow:hidden}
+.slot-cell.rolling{animation:slotShake .12s linear infinite}
+.slot-cell.rolling span{animation:slotRoll .18s linear infinite}
+.slot-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.payline{text-align:center;color:var(--muted);font-size:13px;margin-top:12px}.slot-window{position:relative}
+.win-overlay{position:absolute;inset:14px;display:none;align-items:center;justify-content:center;z-index:5;border-radius:20px;background:rgba(0,0,0,.55);backdrop-filter:blur(3px);text-align:center}
+.win-overlay.show{display:flex;animation:winPop .9s ease both}
+.win-box{padding:18px 26px;border-radius:22px;background:linear-gradient(135deg,rgba(245,158,11,.95),rgba(236,72,153,.92));box-shadow:0 0 45px rgba(245,158,11,.55);border:1px solid rgba(255,255,255,.35)}
+.win-box strong{display:block;font-size:clamp(34px,7vw,72px);line-height:1;color:white;text-shadow:0 4px 20px rgba(0,0,0,.4)}
+.win-box span{font-weight:900;color:#fff7ed;letter-spacing:1px;text-transform:uppercase}
+.slot-cell.win{animation:winFlash .55s ease-in-out 4;border-color:rgba(245,158,11,.8);box-shadow:0 0 25px rgba(245,158,11,.55),inset 0 0 24px rgba(0,0,0,.35)}
+@keyframes winPop{0%{opacity:0;transform:scale(.72)}18%{opacity:1;transform:scale(1.08)}35%{transform:scale(.96)}100%{opacity:1;transform:scale(1)}}
+@keyframes winFlash{0%,100%{transform:scale(1)}50%{transform:scale(1.06);background:radial-gradient(circle at top,rgba(245,158,11,.35),rgba(255,255,255,.06))}}
+@keyframes slotRoll{0%{transform:translateY(-42px);opacity:.2}50%{transform:translateY(0);opacity:1}100%{transform:translateY(42px);opacity:.2}}
+@keyframes slotShake{0%{transform:translateY(0)}50%{transform:translateY(2px)}100%{transform:translateY(0)}}
+.modalBack{position:fixed;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px}.modal{width:100%;max-width:540px;background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:22px}.toast{position:fixed;bottom:16px;right:16px;background:#052e16;border:1px solid rgba(34,197,94,.4);color:#bbf7d0;padding:14px 18px;border-radius:14px;z-index:200}
+@media(max-width:900px){.menuBtn{display:block}nav{display:none;width:100%;grid-template-columns:repeat(2,1fr);gap:8px}nav.open{display:grid}nav button{border-radius:12px}.grid,.grid2,.grid3,.formrow,.teamPicks,.matchGrid,.stats{grid-template-columns:1fr}.card{padding:18px}.actions{display:grid}.actions button{width:100%}.hero{min-height:auto}.slot-reels{grid-template-columns:repeat(5,1fr);gap:6px}.slot-reel{min-height:90px}}
+@media(max-width:680px){.desktopTable{display:none}.mobileList{display:block}.timer{text-align:center}.slot-reel{font-size:36px;min-height:74px}}
+</style>
 </head>
 <body>
-<header><div class="logo">TKR<span>Hub</span></div><button class="menuBtn" onclick="toggleMenu()">Menu</button><nav id="nav"><button onclick="showPage('home')">Home</button><button onclick="showPage('events')">Current Events</button><button onclick="showPage('rules')">Rules</button><button onclick="showPage('leaderboards')">Leaderboards</button><button onclick="showPage('rankList')">Rank List</button><button onclick="showPage('requestRank')">Request Rank</button><button onclick="showPage('profile')">Profile</button><button onclick="showPage('portal')">Team Portal</button></nav></header>
+<header><div class="logo">TKR<span>Hub</span></div><button class="menuBtn" onclick="toggleMenu()">Menu</button><nav id="nav">
+<button onclick="showPage('home')">Home</button><button onclick="showPage('events')">Current Events</button><button onclick="showPage('rules')">Rules</button><button onclick="showPage('leaderboards')">Leaderboards</button><button onclick="showPage('rankList')">Rank List</button><button onclick="showPage('requestRank')">Request Rank</button><button onclick="showPage('profile')">Profile</button><button onclick="showPage('portal')">Team Portal</button><button onclick="showPage('slots')">Slots</button>
+</nav></header>
 <main>
 <section id="home" class="page"><div class="grid"><div class="card hero"><div><span class="pill">● Demo Account Connected</span><h1>Warzone TKR<br>Tournament Hub</h1><p>Create an account, link Discord/stream, get ranked, enter events, start your run, and submit your best 4 maps.</p><div class="stats"><div class="stat"><strong>2</strong><span>Current Events</span></div><div class="stat"><strong>1-30</strong><span>Rank Range</span></div><div class="stat"><strong>2hr</strong><span>Run Window</span></div></div></div><div class="actions"><button onclick="showPage('events')">View Current Events</button><button class="secondary" onclick="showPage('requestRank')">Get Ranked</button></div></div><div class="card"><span id="homeEventPill" class="pill red">High Skill</span><h2 id="homeEventTitle"></h2><p id="homeEventText"></p><button class="blue" onclick="showPage('events')">Open Current Events</button></div></div><div class="section grid3"><div class="card"><h2>Rules Overview</h2><p>All players must stream, VODs enabled, task manager shown when requested, and placing teams can be reviewed.</p><button class="secondary" onclick="showPage('rules')">View Full Rules</button></div><div class="card"><h2 id="homeLeaderboardTitle">Leaderboard Summary</h2><div id="homeLeaderboardSummary"></div><button class="secondary" onclick="showPage('leaderboards')">Open Leaderboards</button></div><div class="card"><h2>Need a Rank?</h2><p>Submit K/D proof and admins assign a number rank from 1 to 30.</p><button onclick="showPage('requestRank')">Request Rank</button></div></div></section>
 <section id="events" class="page hidden"><div class="card"><h2>Current Events</h2><p>Choose an event, read rules, or sign up with a ranked team.</p></div><div id="eventCards" class="section grid2"></div></section>
@@ -34,22 +56,259 @@
 <section id="profile" class="page hidden"><div class="grid"><div class="card"><h2>Profile</h2><p>Your account, linked socials, rank, run history, and profit/loss.</p><div class="stats"><div class="stat"><strong>18</strong><span>Rank</span></div><div class="stat"><strong>12</strong><span>Total Runs</span></div><div class="stat"><strong>+£35</strong><span>P/L</span></div></div><div class="section formrow"><div><label>Discord</label><input value="DemoUser#1234"></div><div><label>Stream Link</label><input value="https://twitch.tv/demouser"></div></div><div class="formrow"><div><label>Kick / YouTube</label><input placeholder="Optional"></div><div><label>Activision ID</label><input value="DemoUser#987654"></div></div><button onclick="toast('Profile saved.')">Save Profile</button></div><div class="card"><h2>Account Links</h2><div class="rule"><strong>Website:</strong> DemoUser</div><div class="rule"><strong>Discord:</strong> Linked</div><div class="rule"><strong>Twitch:</strong> Linked</div><div class="rule"><strong>PayPal:</strong> External payment link</div></div></div></section>
 <section id="teamSubmission" class="page hidden"><div class="card"><h2 id="teamSubmissionTitle">Submit Team</h2><p>Select teammates from the rank list. Fake payment opens the Team Portal.</p><div class="formrow"><div><label>Team Name</label><input id="teamName" placeholder="The Gulag Boys"></div><div><label>Selected Event</label><input id="selectedEventName" disabled></div></div><div class="teamPicks"><div><label>Player 1</label><select id="p1"></select></div><div><label>Player 2</label><select id="p2"></select></div><div><label>Player 3</label><select id="p3"></select></div></div><div class="section card"><h3>Entry Payment</h3><p class="small">Fake PayPal button. Real version would open PayPal/Cash App or verify manually.</p><button class="blue" onclick="fakePay()">Pay via PayPal</button></div></div></section>
 <section id="portal" class="page hidden"><div class="grid"><div class="card"><h2>Team Portal</h2><p id="portalEvent" class="small">No current entry yet. Sign up from Current Events.</p><div id="portalTeamBox"></div><div class="section formrow"><div><label>Start Time</label><input id="startTime" type="datetime-local"></div><div><label>End Time</label><input id="endTime" disabled></div></div><div class="actions"><button onclick="startRun()">Start 2 Hour Run</button><button class="warning" onclick="openPauseModal()" id="pauseBtn" disabled>Pause Timer</button><button class="secondary" onclick="unpauseTimer()" id="unpauseBtn" disabled>Unpause</button></div><div class="timer" id="timerDisplay">02:00:00</div><p class="small" id="pauseStatus">Timer not started.</p></div><div class="card"><h2>Live Score Helper</h2><p>Shows what you need to reach 1st.</p><div class="stats"><div class="stat"><strong id="currentScore">0</strong><span>Your Score</span></div><div class="stat"><strong id="scoreToBeat">0</strong><span>Score To Beat</span></div><div class="stat"><strong id="killsNeeded">0</strong><span>Kills Needed</span></div></div></div></div><div class="section card"><h2>Submit Scores</h2><p>Enter placement and kills per player for 4 maps.</p><div id="matches"></div><div class="actions"><button onclick="submitMatches()">Submit Match Scores</button><button class="secondary" onclick="addExampleScores()">Fill Example Scores</button></div></div></section>
+<section id="slots" class="page hidden">
+  <div class="grid">
+    <div class="card hero" style="background:linear-gradient(135deg,rgba(245,158,11,.18),rgba(236,72,153,.12)),var(--panel)">
+      <div>
+        <span class="pill purple">Demo Only</span>
+        <h1>Piggy Palace Slots</h1>
+        <p>A 3-row x 5-reel demo slot with pig symbols. No real money, no deposits, no withdrawals.</p>
+        <div class="stats">
+          <div class="stat"><strong id="slotBalance">$1000</strong><span>Demo Balance</span></div>
+          <div class="stat"><strong>$5</strong><span>Bet Per Spin</span></div>
+          <div class="stat"><strong id="slotLastWin">$0</strong><span>Last Win</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Demo Game Notice</h2>
+      <p>This is purely a visual concept tab, separated from tournament entries and prize payments.</p>
+      <div class="rule"><strong>Demo balance:</strong> Starts at $1000 fake money.</div>
+      <div class="rule"><strong>Bet amount:</strong> Each spin costs $5 demo money.</div>
+      <div class="rule"><strong>No real payouts:</strong> No payments connected.</div>
+    </div>
+  </div>
+
+  <div class="section card">
+    <div class="slot-machine">
+      <div class="slot-top">
+        <div>
+          <h2 style="margin-bottom:4px">5-Reel Piggy Slot</h2>
+          <p class="small" style="margin:0">3 rows x 5 reels demo layout</p>
+        </div>
+        <span class="pill purple">Bet $5</span>
+      </div>
+
+      <div class="slot-window">
+        <div id="winOverlay" class="win-overlay"><div class="win-box"><span>Win</span><strong id="winOverlayAmount">$0</strong></div></div>
+        <div class="slot-grid" id="slotGrid">
+          <div id="slot0" class="slot-cell"><span>🐷</span></div>
+          <div id="slot1" class="slot-cell"><span>🐽</span></div>
+          <div id="slot2" class="slot-cell"><span>💰</span></div>
+          <div id="slot3" class="slot-cell"><span>🐖</span></div>
+          <div id="slot4" class="slot-cell"><span>👑</span></div>
+          <div id="slot5" class="slot-cell"><span>🍀</span></div>
+          <div id="slot6" class="slot-cell"><span>🐷</span></div>
+          <div id="slot7" class="slot-cell"><span>⭐</span></div>
+          <div id="slot8" class="slot-cell"><span>🐽</span></div>
+          <div id="slot9" class="slot-cell"><span>🍒</span></div>
+          <div id="slot10" class="slot-cell"><span>💰</span></div>
+          <div id="slot11" class="slot-cell"><span>🐖</span></div>
+          <div id="slot12" class="slot-cell"><span>👑</span></div>
+          <div id="slot13" class="slot-cell"><span>🐷</span></div>
+          <div id="slot14" class="slot-cell"><span>⭐</span></div>
+        </div>
+      </div>
+
+      <div class="slot-controls">
+        <button class="warning" onclick="spinSlots()">Spin</button>
+        <button class="secondary" onclick="resetSlots()">Reset Demo Balance</button>
+      </div>
+
+      <div class="payline">Demo pays often: 2+ pigs = small wins · 3+ symbols = bonus wins · middle row matches = bigger wins · 5 pigs = jackpot</div>
+    </div>
+    <p id="slotMessage" class="small section">Press spin to play with demo money.</p>
+  </div>
+</section>
 </main>
 <div id="pauseModal" class="modalBack hidden"><div class="modal"><h2>Pause Timer</h2><p>Enter the reason for pausing. This would be logged for admins.</p><label>Pause Reason</label><textarea id="pauseReason" placeholder="Server crash, disconnect, etc."></textarea><div class="actions"><button class="warning" onclick="pauseTimer()">Confirm Pause</button><button class="secondary" onclick="closePauseModal()">Cancel</button></div></div></div><div id="toast" class="toast hidden"></div>
 <script>
 const events=[{id:'high',name:'High Skill TKR',type:'High Skill',range:'Ranks 21-30',entry:'£15',prize:'£300',cls:'eventHigh',pill:'red',desc:'Competitive TKR for higher ranked players. Best 4 maps inside a 2-hour window.',rules:['Team average rank must fit high skill range.','All players must stream and keep VODs enabled.','Placing teams reviewed before payout.']},{id:'low',name:'Low Skill TKR',type:'Low Skill',range:'Ranks 1-15',entry:'£8',prize:'£120',cls:'eventLow',pill:'blue',desc:'Lower skill TKR for newer/casual players. Best 4 maps inside a 2-hour window.',rules:['Team average rank must fit low skill range.','No smurfing or incorrect ranks.','Admins may adjust ranks based on history.']}];
 const players=[{name:'RogueJay',discord:'RogueJay#1122',rank:29,avg:12.4,runs:18},{name:'NovaAsh',discord:'NovaAsh#4455',rank:28,avg:11.9,runs:15},{name:'MillyFPS',discord:'Milly#8899',rank:25,avg:10.7,runs:22},{name:'ClutchKai',discord:'Kai#2345',rank:23,avg:9.8,runs:12},{name:'TacticalTom',discord:'Tom#1001',rank:18,avg:7.1,runs:9},{name:'Westy',discord:'Westy#6612',rank:14,avg:5.9,runs:11},{name:'Bezzy',discord:'Bezzy#8122',rank:10,avg:4.6,runs:6},{name:'Mazza',discord:'Mazza#3333',rank:6,avg:3.2,runs:4},{name:'TinyTim',discord:'Tiny#7777',rank:4,avg:2.4,runs:2},{name:'SmoothLee',discord:'Lee#9000',rank:12,avg:5.1,runs:7}];
-let boards={high:[{team:'No Mercy',score:188,p1:44,p2:36,p3:28,status:'Verified'},{team:'Stacked',score:164,p1:38,p2:31,p3:24,status:'Submitted'}],low:[{team:'Bot Bashers',score:112,p1:21,p2:18,p3:15,status:'Verified'},{team:'Casual Kings',score:96,p1:18,p2:15,p3:10,status:'Submitted'}]};let selectedEvent='high',currentTeam=null,currentScore=0,endTimestamp=null,timer=null,paused=false,pauseStart=null,slide=0;
-function toggleMenu(){nav.classList.toggle('open')}function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');nav.classList.remove('open');scrollTo({top:0,behavior:'smooth'});if(id==='events')renderEvents();if(id==='rules')renderRules();if(id==='leaderboards')renderLeaderboards();if(id==='rankList')renderRankList();if(id==='portal')updateHelper()}function rankClass(r){return r>=21?'high':r>=11?'mid':'low'}
-function renderEvents(){eventCards.innerHTML=events.map(e=>`<div class="card ${e.cls}"><span class="pill ${e.pill}">${e.type}</span><h2>${e.name}</h2><p>${e.desc}</p><div class="stats"><div class="stat"><strong>${e.range}</strong><span>Eligibility</span></div><div class="stat"><strong>${e.entry}</strong><span>Entry</span></div><div class="stat"><strong>${e.prize}</strong><span>Prize</span></div></div><div class="actions"><button class="secondary" onclick="selectedEvent='${e.id}';showPage('rules')">Rules</button><button onclick="openTeam('${e.id}')">Sign Up</button></div></div>`).join('')}function renderRules(){eventRules.innerHTML=events.map(e=>`<div class="mini"><div class="miniTop"><strong>${e.name}</strong><span class="pill ${e.pill}">${e.range}</span></div>${e.rules.map(r=>`<div class="rule">${r}</div>`).join('')}</div>`).join('')}
-function populate(){leaderboardEventSelect.innerHTML=events.map(e=>`<option value="${e.id}">${e.name}</option>`).join('');['p1','p2','p3'].forEach(id=>document.getElementById(id).innerHTML=players.map(p=>`<option value="${p.name}">${p.name} - Rank ${p.rank}</option>`).join(''))}function renderLeaderboards(){selectedEvent=leaderboardEventSelect.value;let rows=[...boards[selectedEvent]].sort((a,b)=>b.score-a.score);leaderboardTable.innerHTML=rows.map((t,i)=>`<tr><td>${i+1}</td><td><strong>${t.team}</strong></td><td>${t.score}</td><td>${t.p1}</td><td>${t.p2}</td><td>${t.p3}</td><td>${t.status}</td></tr>`).join('');leaderboardCards.innerHTML=rows.map((t,i)=>`<div class="mini"><div class="miniTop"><strong>#${i+1} ${t.team}</strong><span>${t.score} pts</span></div><div class="meta">Kills: ${t.p1}/${t.p2}/${t.p3}<br>Status: ${t.status}</div></div>`).join('')}
+let boards={high:[{team:'No Mercy',score:188,p1:44,p2:36,p3:28,status:'Verified'},{team:'Stacked',score:164,p1:38,p2:31,p3:24,status:'Submitted'}],low:[{team:'Bot Bashers',score:112,p1:21,p2:18,p3:15,status:'Verified'},{team:'Casual Kings',score:96,p1:18,p2:15,p3:10,status:'Submitted'}]};
+let selectedEvent='high',currentTeam=null,teamScore=0,endTimestamp=null,timer=null,paused=false,pauseStart=null,slide=0,slotBalance=1000;const slotBet=5,slotSymbols=['🐷','🐽','🐖','💰','⭐','🍀','👑','🍒'];
+function toggleMenu(){nav.classList.toggle('open')}function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');nav.classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});if(id==='events')renderEvents();if(id==='rules')renderRules();if(id==='leaderboards')renderLeaderboards();if(id==='rankList')renderRankList();if(id==='portal')updateHelper()}
+function rankClass(r){return r>=21?'high':r>=11?'mid':'low'}function renderEvents(){eventCards.innerHTML=events.map(e=>`<div class="card ${e.cls}"><span class="pill ${e.pill}">${e.type}</span><h2>${e.name}</h2><p>${e.desc}</p><div class="stats"><div class="stat"><strong>${e.range}</strong><span>Eligibility</span></div><div class="stat"><strong>${e.entry}</strong><span>Entry</span></div><div class="stat"><strong>${e.prize}</strong><span>Prize</span></div></div><div class="actions"><button class="secondary" onclick="selectedEvent='${e.id}';showPage('rules')">Rules</button><button onclick="openTeam('${e.id}')">Sign Up</button></div></div>`).join('')}
+function renderRules(){eventRules.innerHTML=events.map(e=>`<div class="mini"><div class="miniTop"><strong>${e.name}</strong><span class="pill ${e.pill}">${e.range}</span></div>${e.rules.map(r=>`<div class="rule">${r}</div>`).join('')}</div>`).join('')}
+function populate(){leaderboardEventSelect.innerHTML=events.map(e=>`<option value="${e.id}">${e.name}</option>`).join('');['p1','p2','p3'].forEach(id=>document.getElementById(id).innerHTML=players.map(p=>`<option value="${p.name}">${p.name} - Rank ${p.rank}</option>`).join(''))}
+function renderLeaderboards(){selectedEvent=leaderboardEventSelect.value;let rows=[...boards[selectedEvent]].sort((a,b)=>b.score-a.score);leaderboardTable.innerHTML=rows.map((t,i)=>`<tr><td>${i+1}</td><td><strong>${t.team}</strong></td><td>${t.score}</td><td>${t.p1}</td><td>${t.p2}</td><td>${t.p3}</td><td>${t.status}</td></tr>`).join('');leaderboardCards.innerHTML=rows.map((t,i)=>`<div class="mini"><div class="miniTop"><strong>#${i+1} ${t.team}</strong><span>${t.score} pts</span></div><div class="meta">Kills: ${t.p1}/${t.p2}/${t.p3}<br>Status: ${t.status}</div></div>`).join('')}
 function renderRankList(){let q=(rankSearch.value||'').toLowerCase();let f=players.filter(p=>p.name.toLowerCase().includes(q)||p.discord.toLowerCase().includes(q)||String(p.rank).includes(q));rankTable.innerHTML=f.map(p=>`<tr><td>${p.name}</td><td>${p.discord}</td><td><span class="rank ${rankClass(p.rank)}">Rank ${p.rank}</span></td><td>${p.avg}</td><td>${p.runs}</td></tr>`).join('');rankCards.innerHTML=f.map(p=>`<div class="mini"><div class="miniTop"><strong>${p.name}</strong><span class="rank ${rankClass(p.rank)}">Rank ${p.rank}</span></div><div class="meta">${p.discord}<br>Avg kills: ${p.avg} · Runs: ${p.runs}</div></div>`).join('')}
-function openTeam(id){selectedEvent=id;let e=events.find(x=>x.id===id);teamSubmissionTitle.textContent='Submit Team - '+e.name;selectedEventName.value=e.name;showPage('teamSubmission')}function fakePay(){let e=events.find(x=>x.id===selectedEvent);let name=teamName.value||'Demo Team';let team=['p1','p2','p3'].map(id=>document.getElementById(id).value);currentTeam={name,players:team,event:selectedEvent};portalEvent.textContent=`${name} is entered into ${e.name}. Payment complete.`;portalTeamBox.innerHTML=team.map(n=>{let p=players.find(x=>x.name===n);return `<div class="rule"><strong>${p.name}</strong> <span class="rank ${rankClass(p.rank)}">Rank ${p.rank}</span> · Avg ${p.avg}</div>`}).join('');currentScore=0;toast('Payment successful. Team Portal opened.');showPage('portal')}
-function setTime(){let n=new Date();n.setMinutes(n.getMinutes()-n.getTimezoneOffset());startTime.value=n.toISOString().slice(0,16)}function startRun(){if(!startTime.value)return toast('Select a start time first.');let s=new Date(startTime.value);endTimestamp=s.getTime()+7200000;endTime.value=new Date(endTimestamp).toLocaleString();paused=false;pauseBtn.disabled=false;unpauseBtn.disabled=true;pauseStatus.textContent='Run active.';clearInterval(timer);timer=setInterval(updateTimer,1000);updateTimer()}function updateTimer(){if(!endTimestamp||paused)return;let r=Math.max(0,endTimestamp-Date.now()),h=Math.floor(r/3600000),m=Math.floor((r%3600000)/60000),s=Math.floor((r%60000)/1000);timerDisplay.textContent=`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;if(r<=0){clearInterval(timer);pauseStatus.textContent='Run ended. Submit scores.'}}
+function openTeam(id){selectedEvent=id;let e=events.find(x=>x.id===id);teamSubmissionTitle.textContent='Submit Team - '+e.name;selectedEventName.value=e.name;showPage('teamSubmission')}function fakePay(){let e=events.find(x=>x.id===selectedEvent);let name=teamName.value||'Demo Team';let team=['p1','p2','p3'].map(id=>document.getElementById(id).value);currentTeam={name,players:team,event:selectedEvent};portalEvent.textContent=`${name} is entered into ${e.name}. Payment complete.`;portalTeamBox.innerHTML=team.map(n=>{let p=players.find(x=>x.name===n);return `<div class="rule"><strong>${p.name}</strong> <span class="rank ${rankClass(p.rank)}">Rank ${p.rank}</span> · Avg ${p.avg}</div>`}).join('');teamScore=0;toast('Payment successful. Team Portal opened.');showPage('portal')}
+function setTime(){let n=new Date();n.setMinutes(n.getMinutes()-n.getTimezoneOffset());startTime.value=n.toISOString().slice(0,16)}function startRun(){if(!startTime.value)return toast('Select a start time first.');let s=new Date(startTime.value);endTimestamp=s.getTime()+7200000;endTime.value=new Date(endTimestamp).toLocaleString();paused=false;pauseBtn.disabled=false;unpauseBtn.disabled=true;pauseStatus.textContent='Run active.';clearInterval(timer);timer=setInterval(updateTimer,1000);updateTimer()}
+function updateTimer(){if(!endTimestamp||paused)return;let r=Math.max(0,endTimestamp-Date.now()),h=Math.floor(r/3600000),m=Math.floor((r%3600000)/60000),s=Math.floor((r%60000)/1000);timerDisplay.textContent=`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;if(r<=0){clearInterval(timer);pauseStatus.textContent='Run ended. Submit scores.'}}
 function openPauseModal(){if(!endTimestamp)return toast('Start a run first.');pauseModal.classList.remove('hidden')}function closePauseModal(){pauseModal.classList.add('hidden')}function pauseTimer(){let reason=pauseReason.value.trim();if(!reason)return toast('Enter a pause reason.');paused=true;pauseStart=Date.now();pauseBtn.disabled=true;unpauseBtn.disabled=false;pauseStatus.textContent='Timer paused. Reason: '+reason;closePauseModal();toast('Timer paused.')}function unpauseTimer(){if(!paused)return;endTimestamp+=Date.now()-pauseStart;endTime.value=new Date(endTimestamp).toLocaleString();paused=false;pauseBtn.disabled=false;unpauseBtn.disabled=true;pauseStatus.textContent='Timer unpaused. End time adjusted.';toast('Timer resumed.')}
-function renderMatches(){matches.innerHTML='';for(let i=1;i<=4;i++){matches.innerHTML+=`<div class="match"><h3>Map ${i}</h3><div class="matchGrid"><div><label>Placement</label><input type="number" id="place${i}" oninput="calc()"></div><div><label>Player 1 Kills</label><input type="number" id="k1_${i}" oninput="calc()"></div><div><label>Player 2 Kills</label><input type="number" id="k2_${i}" oninput="calc()"></div><div><label>Player 3 Kills</label><input type="number" id="k3_${i}" oninput="calc()"></div></div></div>`}}function placePts(p){return p===1?25:p<=5?15:p<=10?8:0}function calc(){let total=0;for(let i=1;i<=4;i++){let p=Number(document.getElementById('place'+i).value||99);let k=Number(document.getElementById('k1_'+i).value||0)+Number(document.getElementById('k2_'+i).value||0)+Number(document.getElementById('k3_'+i).value||0);total+=(k*2)+placePts(p)}currentScore=total;updateHelper();return total}function updateHelper(){let id=currentTeam?.event||selectedEvent;let top=Math.max(...boards[id].map(x=>x.score));let need=Math.max(0,top+1-currentScore);document.getElementById('currentScore').textContent=currentScore;scoreToBeat.textContent=top+1;killsNeeded.textContent=Math.ceil(need/2)}
+function renderMatches(){matches.innerHTML='';for(let i=1;i<=4;i++){matches.innerHTML+=`<div class="match"><h3>Map ${i}</h3><div class="matchGrid"><div><label>Placement</label><input type="number" id="place${i}" oninput="calc()"></div><div><label>Player 1 Kills</label><input type="number" id="k1_${i}" oninput="calc()"></div><div><label>Player 2 Kills</label><input type="number" id="k2_${i}" oninput="calc()"></div><div><label>Player 3 Kills</label><input type="number" id="k3_${i}" oninput="calc()"></div></div></div>`}}function placePts(p){return p===1?25:p<=5?15:p<=10?8:0}
+function calc(){let total=0;for(let i=1;i<=4;i++){let p=Number(document.getElementById('place'+i).value||99);let k=Number(document.getElementById('k1_'+i).value||0)+Number(document.getElementById('k2_'+i).value||0)+Number(document.getElementById('k3_'+i).value||0);total+=(k*2)+placePts(p)}teamScore=total;updateHelper();return total}function updateHelper(){let id=currentTeam?.event||selectedEvent;let top=Math.max(...boards[id].map(x=>x.score));let need=Math.max(0,top+1-teamScore);document.getElementById('currentScore').textContent=teamScore;scoreToBeat.textContent=top+1;killsNeeded.textContent=Math.ceil(need/2)}
 function submitMatches(){if(!currentTeam)return toast('Create and pay for a team first.');let total=calc();let kills=[1,2,3].map(p=>{let s=0;for(let i=1;i<=4;i++)s+=Number(document.getElementById(`k${p}_${i}`).value||0);return s});boards[currentTeam.event].push({team:currentTeam.name,score:total,p1:kills[0],p2:kills[1],p3:kills[2],status:'Awaiting Verify'});toast(`${currentTeam.name} submitted: ${total} pts`);updateHome();updateHelper()}function addExampleScores(){[[1,18,12,9],[3,14,8,6],[6,10,7,5],[2,16,11,4]].forEach((r,x)=>{let i=x+1;document.getElementById('place'+i).value=r[0];document.getElementById('k1_'+i).value=r[1];document.getElementById('k2_'+i).value=r[2];document.getElementById('k3_'+i).value=r[3]});calc()}
-function updateHome(){let e=events[slide%events.length];homeEventPill.className='pill '+e.pill;homeEventPill.textContent=e.type;homeEventTitle.textContent=e.name;homeEventText.textContent=`${e.range}. ${e.desc}`;let rows=[...boards[e.id]].sort((a,b)=>b.score-a.score).slice(0,3);homeLeaderboardTitle.textContent=e.name+' Top 3';homeLeaderboardSummary.innerHTML=rows.map((r,i)=>`<div class="mini"><div class="miniTop"><strong>#${i+1} ${r.team}</strong><span>${r.score} pts</span></div><div class="meta">Kills: ${r.p1}/${r.p2}/${r.p3}</div></div>`).join('');slide++}function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),2800)}populate();renderEvents();renderRules();renderLeaderboards();renderRankList();renderMatches();setTime();updateHome();setInterval(updateHome,5000);showPage('home');
+function spinSlots(){
+  if(slotBalance<slotBet)return toast('Not enough demo balance. Reset to play again.');
+  slotBalance-=slotBet;
+  document.getElementById('slotBalance').textContent='$'+slotBalance;
+  slotLastWin.textContent='$0';
+  slotMessage.textContent='Spinning...';
+  winOverlay.classList.remove('show');
+  document.querySelectorAll('.slot-cell').forEach(c=>c.classList.remove('win'));
+
+  const cells=[...document.querySelectorAll('.slot-cell')];
+  const intervals=[];
+  cells.forEach((cell,idx)=>{
+    cell.classList.add('rolling');
+    const span=cell.querySelector('span');
+    intervals[idx]=setInterval(()=>{span.textContent=slotSymbols[Math.floor(Math.random()*slotSymbols.length)]},55 + (idx%5)*8);
+  });
+
+  setTimeout(()=>{
+    const result=cells.map((cell,idx)=>{
+      clearInterval(intervals[idx]);
+      cell.classList.remove('rolling');
+      const symbol=slotSymbols[Math.floor(Math.random()*slotSymbols.length)];
+      cell.querySelector('span').textContent=symbol;
+      return symbol;
+    });
+
+    // Demo target: roughly 1 in 3 spins wins.
+    const shouldWin = Math.random() < 0.33;
+    let forcedWinType = null;
+
+    if(shouldWin){
+      const r = Math.random();
+      if(r < 0.62) forcedWinType = 'threePigs';       // common small win
+      else if(r < 0.82) forcedWinType = 'threeMoney'; // medium win
+      else if(r < 0.95) forcedWinType = 'threeMatch'; // small/medium win
+      else forcedWinType = 'middleFive';              // rare bigger win
+    }else{
+      // Near miss sometimes, but no payout.
+      if(Math.random() < 0.35){
+        const pigSymbols=['🐷','🐽','🐖'];
+        [5,6].forEach(pos=>{
+          const sym=pigSymbols[Math.floor(Math.random()*pigSymbols.length)];
+          result[pos]=sym;
+          cells[pos].querySelector('span').textContent=sym;
+        });
+      }
+    }
+
+    if(forcedWinType === 'threePigs'){
+      const pigSymbols=['🐷','🐽','🐖'];
+      const chosenPig=pigSymbols[Math.floor(Math.random()*pigSymbols.length)];
+      const positions=[];
+      while(positions.length<3){
+        const pos=Math.floor(Math.random()*15);
+        if(!positions.includes(pos))positions.push(pos);
+      }
+      positions.forEach(pos=>{
+        result[pos]=chosenPig;
+        cells[pos].querySelector('span').textContent=chosenPig;
+      });
+    }
+
+    if(forcedWinType === 'threeMoney'){
+      const positions=[];
+      while(positions.length<3){
+        const pos=Math.floor(Math.random()*15);
+        if(!positions.includes(pos))positions.push(pos);
+      }
+      positions.forEach(pos=>{
+        result[pos]='💰';
+        cells[pos].querySelector('span').textContent='💰';
+      });
+    }
+
+    if(forcedWinType === 'threeMatch'){
+      const symbol=slotSymbols[Math.floor(Math.random()*slotSymbols.length)];
+      const positions=[];
+      while(positions.length<3){
+        const pos=Math.floor(Math.random()*15);
+        if(!positions.includes(pos))positions.push(pos);
+      }
+      positions.forEach(pos=>{
+        result[pos]=symbol;
+        cells[pos].querySelector('span').textContent=symbol;
+      });
+    }
+
+    if(forcedWinType === 'middleFive'){
+      const symbol=Math.random()<0.55 ? '🐷' : slotSymbols[Math.floor(Math.random()*slotSymbols.length)];
+      [5,6,7,8,9].forEach(pos=>{
+        result[pos]=symbol;
+        cells[pos].querySelector('span').textContent=symbol;
+      });
+    }
+
+    const middleRow=result.slice(5,10);
+    const counts={};
+    result.forEach(s=>counts[s]=(counts[s]||0)+1);
+    const pigCount=result.filter(s=>['🐷','🐽','🐖'].includes(s)).length;
+    const moneyCount=result.filter(s=>s==='💰').length;
+    const crownCount=result.filter(s=>s==='👑').length;
+    const middlePigCount=middleRow.filter(s=>['🐷','🐽','🐖'].includes(s)).length;
+
+    let win=0;
+    let winPositions=[];
+
+    if(shouldWin){
+      if(middlePigCount===5){
+        win=250;
+        winPositions=[5,6,7,8,9];
+      }else if(middleRow.every(s=>s===middleRow[0])){
+        win=150;
+        winPositions=[5,6,7,8,9];
+      }else if(moneyCount>=3){
+        win=40;
+        winPositions=result.map((s,i)=>s==='💰'?i:null).filter(i=>i!==null);
+      }else if(crownCount>=3){
+        win=30;
+        winPositions=result.map((s,i)=>s==='👑'?i:null).filter(i=>i!==null);
+      }else if(pigCount>=3){
+        win=20;
+        winPositions=result.map((s,i)=>['🐷','🐽','🐖'].includes(s)?i:null).filter(i=>i!==null).slice(0,5);
+      }else if(Object.values(counts).some(c=>c>=3)){
+        win=10;
+        const symbol=Object.keys(counts).find(k=>counts[k]>=3);
+        winPositions=result.map((s,i)=>s===symbol?i:null).filter(i=>i!==null);
+      }else{
+        // Safety fallback: if forced win somehow didn't create a recognised pattern.
+        win=10;
+        winPositions=[5,6,7];
+      }
+    }
+
+    // On losing spins, ignore accidental random wins to keep the target near 1 in 3.
+    if(!shouldWin){
+      win=0;
+      winPositions=[];
+    }
+
+    slotBalance+=win;
+    document.getElementById('slotBalance').textContent='$'+slotBalance;
+    slotLastWin.textContent='$'+win;
+
+    if(win>0){
+      winPositions.forEach(i=>cells[i].classList.add('win'));
+      winOverlayAmount.textContent='$'+win;
+      winOverlay.classList.add('show');
+      slotMessage.textContent='WIN! You won $'+win+' demo money.';
+      setTimeout(()=>winOverlay.classList.remove('show'),1600);
+    }else{
+      slotMessage.textContent='No win this spin. Try again.';
+    }
+  },1550);
+}
+function resetSlots(){
+  slotBalance=1000;
+  document.getElementById('slotBalance').textContent='$1000';
+  slotLastWin.textContent='$0';
+  slotMessage.textContent='Demo balance reset.';
+  winOverlay.classList.remove('show');
+  const defaults=['🐷','🐽','💰','🐖','👑','🍀','🐷','⭐','🐽','🍒','💰','🐖','👑','🐷','⭐'];
+  [...document.querySelectorAll('.slot-cell')].forEach((cell,i)=>{
+    cell.classList.remove('win','rolling');
+    cell.querySelector('span').textContent=defaults[i];
+  });
+  toast('Demo slots balance reset.');
+}
+function updateHome(){let e=events[slide%events.length];homeEventPill.className='pill '+e.pill;homeEventPill.textContent=e.type;homeEventTitle.textContent=e.name;homeEventText.textContent=`${e.range}. ${e.desc}`;let rows=[...boards[e.id]].sort((a,b)=>b.score-a.score).slice(0,3);homeLeaderboardTitle.textContent=e.name+' Top 3';homeLeaderboardSummary.innerHTML=rows.map((r,i)=>`<div class="mini"><div class="miniTop"><strong>#${i+1} ${r.team}</strong><span>${r.score} pts</span></div><div class="meta">Kills: ${r.p1}/${r.p2}/${r.p3}</div></div>`).join('');slide++}function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),2800)}
+populate();renderEvents();renderRules();renderLeaderboards();renderRankList();renderMatches();setTime();updateHome();setInterval(updateHome,5000);showPage('home');
 </script>
 </body>
 </html>
